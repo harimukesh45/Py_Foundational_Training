@@ -1,0 +1,23 @@
+import mysql.connector
+from mysql.connector import errorcode
+
+try:
+    connection = mysql.connector.connect(
+        host="localhost",
+        user="root",
+        password="admin"
+    )
+
+    cursor = connection.cursor()
+    create_db_query="CREATE DATABASE student_management"
+    cursor.execute(create_db_query)
+
+except mysql.connector.Error as error:
+    if error.errno == errorcode.ER_DB_CREATE_EXISTS:
+        print("Database already exist")
+    else:
+        print(f"Error:{error}")
+
+finally:
+    if connection.is_connected():
+        cursor.close()

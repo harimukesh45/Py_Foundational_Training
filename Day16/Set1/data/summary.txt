@@ -1,0 +1,11 @@
+Failure Summary
+ValueError: 1
+InvalidAmountError: 2
+
+Payment Summary
+Card: 1000.0
+Cash: 800.0
+UPI: 2000.0
+
+Total Failures: 3
+Total Amount: 3800.0
